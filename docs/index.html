@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuperFast Go — fast internet on your computer, from your phone</title>
+<meta name="description" content="Free app by FlyHigh Education Foundation. Share your phone's 4G with your computer (Wi-Fi hotspot or USB cable) and make Windows use data as carefully as a phone.">
+<meta property="og:title" content="SuperFast Go — by FlyHigh Education Foundation">
+<meta property="og:description" content="Use your phone's 4G on your computer — and make every megabyte count. Free and open source.">
+<meta property="og:image" content="screens/welcome.jpg">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 9 17 36h13l-4 20 21-29H34z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0a0e1a; --side:#0d1222; --card:#131930; --line:#232b48; --text:#eef1fa; --muted:#9aa3c2; --dim:#5b6587;
+  --a1:#7c5cff; --a2:#22d3ee; --green:#34d399; --amber:#fbbf24; --brave:#fb542b;
+  --grad:linear-gradient(135deg,var(--a1),var(--a2));
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mesh{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(900px 520px at 85% -5%,rgba(124,92,255,.33),transparent 60%),
+   radial-gradient(800px 500px at 0% 35%,rgba(34,211,238,.14),transparent 60%),
+   radial-gradient(900px 600px at 60% 110%,rgba(124,92,255,.18),transparent 60%),var(--bg)}
+.grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(10,14,26,.65);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:68px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-mark{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 24px rgba(124,92,255,.45)}
+.logo b{font-size:18px;letter-spacing:-.2px}
+.logo small{display:block;font-size:11.5px;color:var(--muted);margin-top:-2px}
+nav .links{margin-left:auto;display:flex;gap:6px;align-items:center}
+nav .links a{text-decoration:none;color:var(--muted);font-size:14.5px;padding:8px 12px;border-radius:10px;transition:.2s}
+nav .links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;
+  padding:15px 26px;border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 34px -8px rgba(124,92,255,.75),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 44px -8px rgba(34,211,238,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.12)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-sm{padding:9px 16px;font-size:14px}
+
+/* hero */
+.hero{padding:76px 0 40px;text-align:center;position:relative}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;font-size:13.5px;color:#d9dcf0;
+  background:rgba(124,92,255,.14);border:1px solid rgba(124,92,255,.35)}
+.pill i{font-style:normal;background:var(--grad);color:#fff;border-radius:999px;padding:2px 9px;font-weight:700;font-size:12px}
+h1{font-size:clamp(38px,6.4vw,76px);line-height:1.04;letter-spacing:-2px;font-weight:800;margin:22px auto 18px;max-width:950px}
+.gt{background:linear-gradient(100deg,#b6a6ff 0%,#7c5cff 35%,#22d3ee 75%,#a5f3fc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:720px;margin:0 auto}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:34px 0 14px}
+.meta{color:var(--dim);font-size:13.5px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.meta span::before{content:"✓ ";color:var(--green)}
+
+.shot-frame{margin:56px auto 0;max-width:1060px;border-radius:24px;padding:10px;position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 50px 120px -30px rgba(124,92,255,.55),0 0 0 1px rgba(0,0,0,.4)}
+.shot-frame::before{content:"";position:absolute;inset:-40px -60px auto;height:300px;z-index:-1;
+  background:radial-gradient(closest-side,rgba(34,211,238,.25),transparent);filter:blur(20px)}
+.shot-frame img{border-radius:16px;width:100%}
+.float{position:absolute;padding:12px 16px;border-radius:16px;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;
+  background:rgba(19,25,48,.85);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 40px -10px rgba(0,0,0,.6);
+  animation:bob 6s ease-in-out infinite}
+.float b{font-size:20px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.f1{left:-28px;top:22%}.f2{right:-30px;top:58%;animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+/* sections */
+section{padding:100px 0 20px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:1.6px;color:#9d8bff;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-1px;margin:10px 0 14px;font-weight:750}
+.sub{color:var(--muted);font-size:17.5px;max-width:700px}
+.center{text-align:center}.center .sub{margin:0 auto}
+
+.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(124,92,255,.5)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;counter-reset:s}
+.step{position:relative;overflow:hidden}
+.step .num{width:44px;height:44px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:18px;
+  box-shadow:0 8px 24px -6px rgba(124,92,255,.7)}
+.step h3{font-size:20px;margin:18px 0 8px}
+.step p{color:var(--muted);font-size:15px}
+.step .or{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(34,211,238,.12);color:#a5f3fc;border:1px solid rgba(34,211,238,.3)}
+
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.feat .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+.feat h3{font-size:18px;margin-bottom:6px}
+.feat p{color:var(--muted);font-size:14.5px}
+
+/* gallery */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:36px 0 22px}
+.tab{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--muted);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit}
+.tab:hover{color:#fff}
+.tab.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 24px -8px rgba(124,92,255,.8)}
+.gallery{position:relative;max-width:1000px;margin:0 auto;border-radius:20px;padding:8px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.gallery img{border-radius:14px;width:100%;aspect-ratio:1477/951;object-fit:cover;background:#0d1222;transition:opacity .25s}
+.cap{text-align:center;color:var(--muted);margin-top:16px;font-size:15px;min-height:24px}
+
+/* savings */
+.save{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:44px}
+.bars{display:flex;flex-direction:column;gap:18px;margin-top:20px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 60px;align-items:center;gap:14px;font-size:14.5px}
+.bar-track{display:flex;flex-direction:column;gap:5px}
+.b{height:11px;border-radius:99px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.b.c{background:#3a4466}.b.br{background:linear-gradient(90deg,var(--brave),#ff9a3d)}
+.pct{font-weight:700;color:var(--green);background:rgba(52,211,153,.12);border-radius:99px;text-align:center;padding:3px 0;font-size:13px}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.ring{display:grid;place-items:center;text-align:center}
+.ring svg{width:200px;height:200px}
+.ring .big{font-size:52px;font-weight:800;letter-spacing:-2px}
+.fine{color:var(--dim);font-size:12.5px;margin-top:16px}
+.calc{margin-top:18px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;align-items:center}
+.calc input{width:100%;accent-color:var(--brave)}
+.stat{background:rgba(255,255,255,.04);border-radius:16px;padding:16px;text-align:center}
+.stat b{display:block;font-size:26px;letter-spacing:-.5px}
+.stat span{color:var(--muted);font-size:13px}
+
+/* what it changes */
+.changes{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin-top:30px}
+.ch{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.ch .dot{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(52,211,153,.14);color:var(--green);font-weight:800}
+.ch b{display:block;font-size:15.5px}
+.ch span{color:var(--muted);font-size:14px}
+
+/* download */
+.dl{margin-top:44px;padding:44px;border-radius:28px;position:relative;overflow:hidden;
+  background:radial-gradient(600px 300px at 90% 0%,rgba(34,211,238,.25),transparent),radial-gradient(600px 300px at 0% 100%,rgba(124,92,255,.35),transparent),#121836;
+  border:1px solid rgba(124,92,255,.35)}
+.dl-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.req{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;color:var(--muted);font-size:14.5px;margin-top:18px}
+.req b{color:#fff;font-weight:600}
+.ss{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px}
+.ss ol{padding-left:20px;color:var(--muted);font-size:14.5px}
+.ss li{margin:8px 0}
+.ss li b{color:#fff}
+.kbd{display:inline-block;padding:1px 8px;border-radius:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:13px}
+
+/* faq */
+.faq{max-width:820px;margin:40px auto 0}
+details{border:1px solid var(--line);border-radius:16px;padding:0 22px;margin-bottom:12px;background:rgba(255,255,255,.02);transition:.2s}
+details[open]{background:rgba(124,92,255,.07);border-color:rgba(124,92,255,.35)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:16.5px;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--a2);transition:.2s;line-height:1}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding-bottom:18px;font-size:15px}
+
+footer{margin-top:100px;padding:44px 0 60px;border-top:1px solid rgba(255,255,255,.06);color:var(--dim);font-size:14px}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+footer a{color:var(--muted)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (max-width:900px){
+  .steps,.feat,.save,.dl-grid,.changes{grid-template-columns:1fr}
+  .calc{grid-template-columns:1fr 1fr}
+  .float{display:none}
+  nav .links a:not(.btn){display:none}
+  .dl{padding:28px}
+  .bar-row{grid-template-columns:110px 1fr 52px}
+}
+</style>
+</head>
+<body>
+<div class="mesh"></div><div class="grid-bg"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">
+      <span class="logo-mark"><svg width="20" height="20" viewBox="0 0 64 64"><path d="M36 9 17 36h13l-4 20 21-29H34z" fill="#fff"/></svg></span>
+      <span><b>SuperFast Go</b><small>by FlyHigh Education Foundation</small></span>
+    </a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#tour">Tour</a>
+      <a href="#savings">Savings</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/__REPO__">GitHub</a>
+      <a class="btn btn-primary btn-sm" href="#download">Download</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <span class="pill"><i>FREE</i> Open source · made for students in remote areas</span>
+  <h1>Fast internet on your computer — <span class="gt">from your phone.</span></h1>
+  <p class="lead">No Wi-Fi router or fibre at home? SuperFast Go shows you, picture by picture, how to share your phone's 4G with your computer — then makes Windows use data as carefully as a phone does.</p>
+  <div class="cta">
+    <a class="btn btn-primary" href="https://github.com/__REPO__/releases/latest/download/SuperFastGo.exe">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+      Download for Windows
+    </a>
+    <a class="btn btn-ghost" href="#tour">See how it works</a>
+  </div>
+  <div class="meta"><span>Windows 10 &amp; 11</span><span>No install needed</span><span>Under 1 MB</span><span>Undo with one click</span></div>
+
+  <div class="shot-frame reveal">
+    <img src="screens/welcome.jpg" alt="SuperFast Go welcome screen" width="1477" height="951">
+    <div class="float f1">🛡️ <span>Hidden data use<br><b>blocked</b></span></div>
+    <div class="float f2">📶 <span>Hotspot <em style="font-style:normal;color:#a5f3fc">or</em> USB<br><b>2-minute setup</b></span></div>
+  </div>
+</header>
+
+<section id="how" class="wrap">
+  <div class="center reveal">
+    <div class="kicker">How it works</div>
+    <h2>Three steps. Two minutes. <span class="gt">Done.</span></h2>
+    <p class="sub">The app walks you through everything with pictures for Android and iPhone. You only need to learn it once.</p>
+  </div>
+  <div class="steps">
+    <div class="card step reveal">
+      <div class="num">1</div>
+      <h3>Connect your phone</h3>
+      <p>Turn on your phone's <b>Wi-Fi hotspot</b> — or plug in the <b>USB charging cable</b> and switch on USB tethering. The app shows every tap.</p>
+      <span class="or">Hotspot OR cable — only one needed</span>
+    </div>
+    <div class="card step reveal">
+      <div class="num">2</div>
+      <h3>Check you're online</h3>
+      <p>SuperFast Go detects the connection by itself — it even recognises a USB-tethered phone. Didn't work? You get simple fixes and can still continue.</p>
+    </div>
+    <div class="card step reveal">
+      <div class="num">3</div>
+      <h3>Save data with one click</h3>
+      <p>One button stops Windows Update sharing, cloud sync, background apps, autoplay and ads — and keeps them stopped, even after restarts.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tour" class="wrap">
+  <div class="center reveal">
+    <div class="kicker">Take the tour</div>
+    <h2>Explained like a good teacher would</h2>
+    <p class="sub">Big pictures, plain words, and a phone that looks like yours. Switch between Android and iPhone at any time.</p>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="gallery reveal"><img id="shot" src="screens/choose.jpg" alt="" loading="lazy" width="1477" height="951"></div>
+  <p class="cap" id="cap"></p>
+</section>
+
+<section id="savings" class="wrap">
+  <div class="center reveal">
+    <div class="kicker">Save even more</div>
+    <h2>Brave browser: <span class="gt">about a third less data</span></h2>
+    <p class="sub">Most of a web page isn't the article — it's ads, trackers and autoplay videos. SuperFast Go installs Brave in one click and locks it into low-data mode.</p>
+  </div>
+  <div class="save">
+    <div class="card reveal">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <b style="font-size:18px">Data used per page visit</b>
+        <div class="legend"><span><i style="background:#3a4466"></i>Chrome / Edge</span><span><i style="background:var(--brave)"></i>Brave</span></div>
+      </div>
+      <div class="bars" id="bars"></div>
+      <p class="fine">Estimates based on the typical share of ads, trackers and autoplay media on popular sites. Real savings depend on the sites you visit.</p>
+    </div>
+    <div class="card ring reveal">
+      <svg viewBox="0 0 200 200">
+        <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb542b"/><stop offset="1" stop-color="#ffb86b"/></linearGradient></defs>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#2a2438" stroke-width="16"/>
+        <circle id="arc" cx="100" cy="100" r="80" fill="none" stroke="url(#rg)" stroke-width="16" stroke-linecap="round"
+                stroke-dasharray="502.65" stroke-dashoffset="502.65" transform="rotate(-90 100 100)" style="transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1)"/>
+        <text x="100" y="108" text-anchor="middle" fill="#fff" font-size="44" font-weight="800" id="pctText">0%</text>
+        <text x="100" y="132" text-anchor="middle" fill="#9aa3c2" font-size="13">less data</text>
+      </svg>
+      <p style="color:var(--muted);margin-top:6px">on average — plus no autoplay videos and faster pages</p>
+    </div>
+  </div>
+  <div class="card reveal" style="margin-top:18px">
+    <div class="calc">
+      <div>
+        <b>How much do you browse a day?</b>
+        <div style="font-size:26px;font-weight:700;color:#ffb86b;margin:6px 0" id="mbOut">800 MB</div>
+        <input type="range" min="100" max="3000" step="50" value="800" id="mb" aria-label="Megabytes per day">
+      </div>
+      <div class="stat"><b id="sMonth">–</b><span>saved every month</span></div>
+      <div class="stat"><b id="sDays" style="color:var(--green)">–</b><span>of free browsing each month</span></div>
+      <div class="stat"><b id="sYear">–</b><span>saved every year</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="reveal">
+    <div class="kicker">Under the hood</div>
+    <h2>What the one-click optimizer changes</h2>
+    <p class="sub">Every change is backed up first and can be undone from the dashboard. A small auto-repair task re-applies the settings after restarts, Windows updates and every new network.</p>
+  </div>
+  <div class="changes reveal">
+    <div class="ch"><span class="dot">✓</span><div><b>Hotspot, USB &amp; Wi-Fi marked as metered</b><span>Windows then holds back big downloads by itself.</span></div></div>
+    <div class="ch"><span class="dot">✓</span><div><b>Windows Update stops uploading to other PCs</b><span>Peer-to-peer delivery can upload gigabytes.</span></div></div>
+    <div class="ch"><span class="dot">✓</span><div><b>Store apps stop updating by themselves</b><span>Apps update only when you choose.</span></div></div>
+    <div class="ch"><span class="dot">✓</span><div><b>Telemetry, Widgets, Copilot &amp; web search off</b><span>No hidden uploads, news feeds or Bing results in Start.</span></div></div>
+    <div class="ch"><span class="dot">✓</span><div><b>Background apps blocked</b><span>Apps only use the internet while you use them.</span></div></div>
+    <div class="ch"><span class="dot">✓</span><div><b>OneDrive &amp; sync apps don't auto-start</b><span>OneDrive, Dropbox, Steam, Teams, Spotify, torrent apps…</span></div></div>
+    <div class="ch"><span class="dot">✓</span><div><b>Low-data mode for every browser</b><span>Chrome, Edge, Firefox, Brave, Opera, Vivaldi: no preloading, no autoplay.</span></div></div>
+    <div class="ch"><span class="dot">✓</span><div><b>Ads &amp; trackers blocked for the whole PC</b><span>Optional — a one-time 3 MB download.</span></div></div>
+  </div>
+</section>
+
+<section id="download" class="wrap">
+  <div class="dl reveal">
+    <div class="dl-grid">
+      <div>
+        <div class="kicker">Download</div>
+        <h2 style="margin-bottom:10px">Get SuperFast Go — free, forever</h2>
+        <p class="sub" style="font-size:16px">One small file. Nothing to install: download it, double-click it, follow the pictures. Copy it onto a USB stick to share it with classmates.</p>
+        <div class="cta" style="justify-content:flex-start;margin:26px 0 6px">
+          <a class="btn btn-primary" href="https://github.com/__REPO__/releases/latest/download/SuperFastGo.exe">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+            Download SuperFastGo.exe
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/__REPO__/releases/latest">All downloads &amp; scripts</a>
+        </div>
+        <div class="req">
+          <b>Works on</b><span>Windows 10 and Windows 11 (64-bit)</span>
+          <b>Size</b><span>under 1 MB — cheap to download even on mobile data</span>
+          <b>Phones</b><span>any Android phone or iPhone with mobile data</span>
+          <b>Price</b><span>free and open source (public domain)</span>
+        </div>
+      </div>
+      <div class="ss">
+        <b style="font-size:17px">“Windows protected your PC”?</b>
+        <p style="color:var(--muted);font-size:14.5px;margin:6px 0 4px">That's normal for new free apps that aren't from a big company. To run it:</p>
+        <ol>
+          <li>Click <b>More info</b>.</li>
+          <li>Click <b>Run anyway</b>.</li>
+          <li>Later, when the app asks Windows for permission to save data, click <b>Yes</b>.</li>
+        </ol>
+        <p style="color:var(--dim);font-size:13px;margin-top:10px">Want to check it first? All source code and scripts are on <a href="https://github.com/__REPO__">GitHub</a> — read them, build it yourself, or run the PowerShell scripts directly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="wrap">
+  <div class="center reveal">
+    <div class="kicker">Questions</div>
+    <h2>Good to know</h2>
+  </div>
+  <div class="faq">
+    <details><summary>Do I need both the hotspot and the USB cable?</summary><p>No — only one. Use the Wi-Fi hotspot if you don't have a data cable, or the USB cable if you want the phone to charge at the same time (it's often faster and more stable too).</p></details>
+    <details><summary>Will this make my internet faster?</summary><p>It can't make your 4G signal stronger, but it stops Windows and apps from using your connection in the background. That leaves the whole connection for what you're actually doing, so pages and video lessons load faster and your data pack lasts much longer.</p></details>
+    <details><summary>Is it safe? Can I undo it?</summary><p>Yes. Every setting is backed up before it is changed, and “Undo everything” on the dashboard restores the exact previous state. Windows Defender keeps protecting and updating, and important security updates still install.</p></details>
+    <details><summary>What happens after a restart or a Windows update?</summary><p>A small auto-repair task re-applies the settings at every start, after Windows updates and whenever you connect to a new network. If Windows ever switches something back, SuperFast Go opens by itself at sign-in and shows a “Re-apply” button.</p></details>
+    <details><summary>When should I use “Undo everything”?</summary><p>When you're on free, unlimited Wi-Fi (for example at school) and want to catch up on all updates. Afterwards, open SuperFast Go again and click Apply before going back to mobile data.</p></details>
+    <details><summary>Does it work on macOS or Linux?</summary><p>Not yet — the app is for Windows 10 and 11. The phone setup guide works for both Android and iPhone.</p></details>
+    <details><summary>Can I change it, translate it or share it?</summary><p>Yes, absolutely. SuperFast Go is released into the public domain under The Unlicense: copy it, modify it, translate it, sell it, give it away — no permission needed.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#fff">SuperFast Go</b> — a FlyHigh Education Foundation project. Free and open source, released into the public domain.</div>
+    <div><a href="https://github.com/__REPO__">Source code</a> · <a href="https://github.com/__REPO__/releases">Releases</a> · <a href="https://github.com/__REPO__/issues">Report a problem</a></div>
+  </div>
+</footer>
+
+<script>
+// gallery
+const shots=[
+ ["choose","Choose: Wi-Fi hotspot OR USB cable","Pick one of two ways — you never need both."],
+ ["tut-android-1","Android: open Settings","Swipe down, tap the gear. Pictures show exactly where."],
+ ["tut-android-list","Android: hotspot ON","Turn on the hotspot and note the name and password."],
+ ["tut-android-wifi","Connect the computer","Click the Wi-Fi icon by the clock, choose your phone."],
+ ["tut-ios-hotspot","iPhone: Personal Hotspot","Allow Others to Join — with tips for older laptops."],
+ ["tut-usb-cable","USB: know your cable","Big end to the computer, small end to the phone — USB-C, Micro-USB or Lightning."],
+ ["tut-usb-plug","USB: where to plug","A zoomed view shows the computer's USB ports."],
+ ["tut-usb-tether","USB tethering ON","One switch on the phone, and the computer connects by itself."],
+ ["check","Connection check","Detects Wi-Fi or a USB-tethered phone. If it failed, you get fixes and can still continue."],
+ ["optimize","One-click optimizer","Stops every hidden data drain, with live progress."],
+ ["brave","Brave savings calculator","See how much you'd save, then install Brave in one click."],
+ ["dashboard","Live dashboard","Real-time data meter and a health check of every protection."]
+];
+const tabs=document.getElementById('tabs'),img=document.getElementById('shot'),cap=document.getElementById('cap');
+shots.forEach((s,i)=>{const b=document.createElement('button');b.className='tab'+(i?'':' on');b.textContent=s[1].split(':')[0].replace('Connect the computer','Connect PC');
+ b.title=s[1];b.onclick=()=>show(i);tabs.appendChild(b)});
+function show(i){[...tabs.children].forEach((t,j)=>t.classList.toggle('on',i===j));img.style.opacity=.2;
+ const n=new Image();n.onload=()=>{img.src=n.src;img.alt=shots[i][1];img.style.opacity=1};n.src='screens/'+shots[i][0]+'.jpg';
+ cap.innerHTML='<b style="color:#fff">'+shots[i][1]+'</b> — '+shots[i][2]}
+show(0);
+// bars
+const cats=[["News sites",4.2,2.2],["Blogs & recipes",3.4,2.0],["Shopping",3.0,2.1],["Video sites",6.0,4.5],["Wikipedia & search",1.2,1.1]];
+const bars=document.getElementById('bars');
+cats.forEach(c=>{const r=document.createElement('div');r.className='bar-row';
+ r.innerHTML=`<span>${c[0]}</span><div class="bar-track"><div class="b c" data-w="${c[1]/6*100}"></div><div class="b br" data-w="${c[2]/6*100}"></div></div><span class="pct">−${Math.round((1-c[2]/c[1])*100)}%</span>`;bars.appendChild(r)});
+// calculator
+const mb=document.getElementById('mb'),AVG=.32;
+function calc(){const v=+mb.value;document.getElementById('mbOut').textContent=v>=1000?(v/1000).toFixed(1)+' GB / day':v+' MB / day';
+ const m=v*30*AVG/1024;document.getElementById('sMonth').textContent=m.toFixed(1)+' GB';document.getElementById('sYear').textContent=(m*12).toFixed(1)+' GB';
+ document.getElementById('sDays').textContent='≈ '+Math.round(30*AVG)+' days'}
+mb.oninput=calc;calc();
+// reveal + animate on view
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+ e.target.querySelectorAll('.b').forEach(b=>b.style.width=b.dataset.w+'%');
+ const arc=e.target.querySelector('#arc');if(arc){arc.style.strokeDashoffset=502.65*(1-AVG);let t=0;const id=setInterval(()=>{t+=1;document.getElementById('pctText').textContent=Math.min(t,32)+'%';if(t>=32)clearInterval(id)},45)}
+ io.unobserve(e.target)}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

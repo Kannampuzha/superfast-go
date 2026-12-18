@@ -1,0 +1,32 @@
+#include <windows.h>
+#include "resource.h"
+
+1 RT_MANIFEST "src/app.manifest"
+IDI_APPICON ICON "build/app.ico"
+
+IDR_ENABLE RCDATA "scripts/Enable-LowDataMode.ps1"
+IDR_UNDO   RCDATA "scripts/Undo-LowDataMode.ps1"
+IDR_BRAVE  RCDATA "scripts/Lock-Brave.ps1"
+
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "FileDescription", "Remote Data Saver - use phone 4G on your PC with less data"
+      VALUE "ProductName", "Remote Data Saver"
+      VALUE "FileVersion", "1.0.0"
+      VALUE "ProductVersion", "1.0.0"
+      VALUE "OriginalFilename", "RemoteDataSaver.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
