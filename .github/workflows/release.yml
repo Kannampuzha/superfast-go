@@ -1,4 +1,4 @@
-# Builds SuperFast Go from source on a GitHub-hosted runner, signs it through SignPath
+﻿# Builds SuperFast Go from source on a GitHub-hosted runner, signs it through SignPath
 # (free code signing for open source, certificate by SignPath Foundation) and publishes it.
 #
 #  - Push a tag like v1.0.1  -> build, sign (after a maintainer approves in SignPath), attach to the GitHub release
@@ -28,7 +28,7 @@ jobs:
       SFG_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || '0.0.0' }}
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install MinGW-w64 GCC (MSYS2 UCRT64)
         id: msys2
