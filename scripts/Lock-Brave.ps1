@@ -15,6 +15,13 @@ if (-not $isAdmin) {
     exit 1
 }
 
+if ([Environment]::UserInteractive -and -not [Console]::IsOutputRedirected) {
+    Write-Host 'This adds Brave policies that turn off page preloading, autoplay, search suggestions, Rewards,' -ForegroundColor Cyan
+    Write-Host 'Wallet, VPN, Leo AI, Brave News and usage pings, and adds low-data flags to Brave shortcuts.' -ForegroundColor Cyan
+    Write-Host 'Undo-LowDataMode.ps1 reverts it.' -ForegroundColor Yellow
+    if ((Read-Host 'Continue? Type Y and press Enter') -notmatch '^\s*[Yy]') { Write-Host 'Nothing was changed.'; exit 0 }
+}
+
 $DataDir    = Join-Path ([Environment]::GetFolderPath('CommonApplicationData')) 'SuperFastGo'
 $BackupFile = Join-Path $DataDir 'backup.clixml'
 if (-not (Test-Path $DataDir)) { New-Item -ItemType Directory -Path $DataDir -Force | Out-Null }

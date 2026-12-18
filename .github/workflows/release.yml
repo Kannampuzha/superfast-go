@@ -1,0 +1,110 @@
+# Builds SuperFast Go from source on a GitHub-hosted runner, signs it through SignPath
+# (free code signing for open source, certificate by SignPath Foundation) and publishes it.
+#
+#  - Push a tag like v1.0.1  -> build, sign (after a maintainer approves in SignPath), attach to the GitHub release
+#  - "Run workflow" button   -> build (and sign) only; the result is a workflow artifact, nothing is published
+#
+# Signing switches on by itself once these exist in the repository settings:
+#   Secret    SIGNPATH_API_TOKEN          (Settings > Secrets and variables > Actions > Secrets)
+#   Variable  SIGNPATH_ORGANIZATION_ID    (Settings > Secrets and variables > Actions > Variables)
+#   Variables SIGNPATH_PROJECT_SLUG / SIGNPATH_SIGNING_POLICY_SLUG (optional, default below)
+# Without them the workflow still builds and releases an unsigned exe.
+name: Build, sign and release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write   # create the GitHub release
+  actions: read     # SignPath reads the build artifact
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      SIGNING_ENABLED: ${{ secrets.SIGNPATH_API_TOKEN != '' && vars.SIGNPATH_ORGANIZATION_ID != '' }}
+      SFG_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || '0.0.0' }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install MinGW-w64 GCC (MSYS2 UCRT64)
+        id: msys2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-binutils
+
+      - name: Build SuperFastGo.exe
+        shell: cmd
+        run: |
+          set "PATH=${{ steps.msys2.outputs.msys2-location }}\ucrt64\bin;%PATH%"
+          call build.bat || exit /b 1
+          powershell -NoProfile -Command "(Get-Item build\SuperFastGo.exe).VersionInfo | Format-List ProductName,ProductVersion,FileVersion,CompanyName"
+
+      - name: Upload unsigned build
+        id: upload-unsigned
+        uses: actions/upload-artifact@v7
+        with:
+          name: SuperFastGo-unsigned
+          path: build/SuperFastGo.exe
+          if-no-files-found: error
+
+      - name: Sign with SignPath (waits for maintainer approval)
+        if: env.SIGNING_ENABLED == 'true'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'superfast-go' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG || 'release-signing' }}
+          github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 21000
+          output-artifact-directory: signed
+
+      - name: Collect release files
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          $exe = if ($env:SIGNING_ENABLED -eq 'true') { Get-ChildItem signed -Recurse -Filter SuperFastGo.exe | Select-Object -First 1 } else { Get-Item build/SuperFastGo.exe }
+          if (-not $exe) { throw 'Signed exe not found' }
+          Copy-Item $exe.FullName out/SuperFastGo.exe
+          Compress-Archive -Path scripts/* -DestinationPath out/SuperFastGo-scripts.zip -Force
+          $sig = Get-AuthenticodeSignature out/SuperFastGo.exe
+          "Signature status: $($sig.Status)  Signer: $($sig.SignerCertificate.Subject)"
+          Get-FileHash out/* -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $([IO.Path]::GetFileName($_.Path))" } | Set-Content out/SHA256SUMS.txt
+          Get-Content out/SHA256SUMS.txt
+
+      - name: Upload release files
+        uses: actions/upload-artifact@v7
+        with:
+          name: SuperFastGo-${{ env.SFG_VERSION }}
+          path: out/*
+
+      - name: Publish GitHub release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = '${{ github.ref_name }}'
+          $signedNote = if ($env:SIGNING_ENABLED -eq 'true') { 'This release is digitally signed.' } else { 'This build is not signed yet.' }
+          $notes = @"
+          **SuperFast Go $tag** by FlyHigh Education Foundation
+
+          - **SuperFastGo.exe**: the app (Windows 10/11, 64-bit). Nothing to install, just double-click.
+          - **SuperFastGo-scripts.zip**: the same settings as plain PowerShell scripts with double-click launchers.
+          - **SHA256SUMS.txt**: checksums.
+
+          $signedNote Built from source by GitHub Actions ([build log](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})).
+
+          [Code signing policy](https://kannampuzha.github.io/superfast-go/code-signing-policy.html)
+          "@
+          $notes = ($notes -split "`n" | ForEach-Object { $_ -replace '^\s{10}', '' }) -join "`n"
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) { gh release upload $tag out/* --clobber; gh release edit $tag --notes $notes }
+          else { gh release create $tag out/* --title "SuperFast Go $tag" --notes $notes }

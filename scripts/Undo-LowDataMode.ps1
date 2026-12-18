@@ -123,8 +123,17 @@ try {
     Step 'files' 'OK' 'Firefox and ad-block changes removed'
 } catch { Step 'files' 'WARN' 'Could not edit the hosts file (antivirus?)' }
 
-# 7. Forget the backup so the next Enable records a fresh "before" state
-try { Remove-Item $BackupFile -Force -ErrorAction SilentlyContinue } catch {}
+# 7. Remove everything SuperFast Go left behind (= full uninstall; the app itself is just one .exe):
+#    the sign-in check-up entry of every user, and the ProgramData folder (backup, task script, lists).
+Get-ChildItem 'Registry::HKEY_USERS' -ErrorAction SilentlyContinue | ForEach-Object {
+    $run = "Registry::HKEY_USERS\$($_.PSChildName)\Software\Microsoft\Windows\CurrentVersion\Run"
+    if (Test-Path -LiteralPath $run) { Remove-ItemProperty -LiteralPath $run -Name 'SuperFastGo' -ErrorAction SilentlyContinue }
+}
+if (-not $KeepTask) {
+    try { Remove-Item -LiteralPath $DataDir -Recurse -Force -ErrorAction Stop } catch { try { Remove-Item $BackupFile -Force -ErrorAction SilentlyContinue } catch {} }
+} else {
+    try { Remove-Item $BackupFile -Force -ErrorAction SilentlyContinue } catch {}
+}
 Out-Line 'DONE|ok'
 if ($selfPath -and [Environment]::UserInteractive -and -not [Console]::IsOutputRedirected) {
     Write-Host "`nEverything is back to normal. Restart the PC to finish." -ForegroundColor Yellow

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SignPath artifact configuration for SuperFast Go.
+  Paste this into SignPath: Project "superfast-go" > Artifact Configurations > New > Custom.
+  The GitHub workflow uploads the exe as a workflow artifact, which GitHub stores as a ZIP,
+  so the root element is <zip-file> with the exe inside it.
+  product-name enforces SignPath Foundation's metadata rule ("set all product name attributes
+  to your project's name"); build.bat writes the same version into FileVersion and ProductVersion.
+-->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <zip-file>
+    <pe-file path="SuperFastGo.exe" product-name="SuperFast Go">
+      <authenticode-sign/>
+    </pe-file>
+  </zip-file>
+</artifact-configuration>

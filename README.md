@@ -60,6 +60,16 @@ The result is `build\SuperFastGo.exe`, a single statically linked file built wit
 
 Preview any screen without clicking through: `SuperFastGo.exe --page 2 --method 1 --os 0 --step 1` (page 0–6, method 0 = hotspot / 1 = USB, os 0 = Android / 1 = iPhone).
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org) *(application in progress)*.
+
+Releases are built from this repository by [GitHub Actions](.github/workflows/release.yml) and each signing request is approved manually by a maintainer. Committers, reviewers and approvers: [Kannampuzha](https://github.com/Kannampuzha). Full policy, privacy policy and uninstall steps: **[code signing policy](https://kannampuzha.github.io/superfast-go/code-signing-policy.html)**.
+
+**Privacy:** this program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+
+**Uninstall:** Dashboard → *Undo everything* restores every setting and removes the scheduled task, sign-in entry and `C:\ProgramData\SuperFastGo`. Then delete `SuperFastGo.exe`.
+
 ## License
 
 **Public domain ([The Unlicense](LICENSE)).** Copy it, change it, translate it, share it, sell it. Do whatever you like, no permission needed.

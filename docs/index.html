@@ -345,6 +345,7 @@ footer a{color:var(--muted)}
           <li>Later, when the app asks Windows for permission to save data, click <b>Yes</b>.</li>
         </ol>
         <p style="color:var(--dim);font-size:13px;margin-top:10px">Want to check it first? All source code and scripts are on <a href="https://github.com/Kannampuzha/superfast-go">GitHub</a> — read them, build it yourself, or run the PowerShell scripts directly.</p>
+        <p style="color:var(--muted);font-size:14px;margin-top:14px"><b style="color:#fff">“Smart App Control blocked this app”?</b> Smart App Control (on some Windows 11 PCs) has no “Run anyway” button. It allows only digitally signed apps, so it will open SuperFast Go once releases are signed. Signing through SignPath Foundation is being set up — see our <a href="code-signing-policy.html">code signing policy</a>.</p>
       </div>
     </div>
   </div>
@@ -362,6 +363,7 @@ footer a{color:var(--muted)}
     <details><summary>What happens after a restart or a Windows update?</summary><p>A small auto-repair task re-applies the settings at every start, after Windows updates and whenever you connect to a new network. If Windows ever switches something back, SuperFast Go opens by itself at sign-in and shows a “Re-apply” button.</p></details>
     <details><summary>When should I use “Undo everything”?</summary><p>When you're on free, unlimited Wi-Fi (for example at school) and want to catch up on all updates. Afterwards, open SuperFast Go again and click Apply before going back to mobile data.</p></details>
     <details><summary>Does it work on macOS or Linux?</summary><p>Not yet — the app is for Windows 10 and 11. The phone setup guide works for both Android and iPhone.</p></details>
+    <details><summary>How do I uninstall it?</summary><p>Open SuperFast Go → Dashboard → <b>Undo everything</b>. That restores every setting and removes everything the app added. Then delete SuperFastGo.exe — it's a single file and isn't installed anywhere else. Details are in the <a href="code-signing-policy.html">code signing policy</a>.</p></details>
     <details><summary>Can I change it, translate it or share it?</summary><p>Yes, absolutely. SuperFast Go is released into the public domain under The Unlicense: copy it, modify it, translate it, sell it, give it away — no permission needed.</p></details>
   </div>
 </section>
@@ -369,7 +371,7 @@ footer a{color:var(--muted)}
 <footer>
   <div class="wrap">
     <div><b style="color:#fff">SuperFast Go</b> — a FlyHigh Education Foundation project. Free and open source, released into the public domain.</div>
-    <div><a href="https://github.com/Kannampuzha/superfast-go">Source code</a> · <a href="https://github.com/Kannampuzha/superfast-go/releases">Releases</a> · <a href="https://github.com/Kannampuzha/superfast-go/issues">Report a problem</a></div>
+    <div><a href="https://github.com/Kannampuzha/superfast-go">Source code</a> · <a href="https://github.com/Kannampuzha/superfast-go/releases">Releases</a> · <a href="https://github.com/Kannampuzha/superfast-go/issues">Report a problem</a> · <a href="code-signing-policy.html">Code signing policy</a> · <a href="code-signing-policy.html#privacy">Privacy</a></div>
   </div>
 </footer>
 

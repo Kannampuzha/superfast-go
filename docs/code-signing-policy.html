@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code signing policy — SuperFast Go</title>
+<meta name="description" content="Code signing policy, privacy policy and system-change disclosure for SuperFast Go by FlyHigh Education Foundation.">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 9 17 36h13l-4 20 21-29H34z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0a0e1a;--line:#232b48;--text:#eef1fa;--muted:#9aa3c2;--dim:#5b6587;--a1:#7c5cff;--a2:#22d3ee;--green:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--text);line-height:1.65;
+  background:radial-gradient(900px 500px at 90% -10%,rgba(124,92,255,.28),transparent 60%),var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:#a5f3fc}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+nav{border-bottom:1px solid rgba(255,255,255,.06);padding:18px 0}
+nav .wrap{display:flex;align-items:center;gap:12px}
+.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--a1),var(--a2));display:grid;place-items:center}
+nav a{text-decoration:none;color:var(--text)}
+nav .back{margin-left:auto;color:var(--muted);font-size:14.5px}
+h1{font-size:clamp(32px,5vw,46px);letter-spacing:-1px;line-height:1.1;margin:56px 0 12px}
+h2{font-size:22px;margin:44px 0 12px;letter-spacing:-.3px}
+p,li{color:var(--muted);font-size:16px}
+ul{padding-left:22px}li{margin:6px 0}
+b,strong{color:var(--text)}
+.box{border:1px solid rgba(124,92,255,.4);background:rgba(124,92,255,.09);border-radius:18px;padding:22px 24px;margin-top:22px}
+.box p{color:var(--text);font-size:17px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:top;color:var(--muted)}
+th{color:var(--text);font-weight:600}
+code{background:rgba(255,255,255,.08);padding:1px 7px;border-radius:6px;font-size:14px;color:var(--text)}
+footer{margin:70px 0 50px;color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a href="./" style="display:flex;align-items:center;gap:12px">
+    <span class="mark"><svg width="18" height="18" viewBox="0 0 64 64"><path d="M36 9 17 36h13l-4 20 21-29H34z" fill="#fff"/></svg></span>
+    <b>SuperFast Go</b>
+  </a>
+  <a class="back" href="./">← Back to SuperFast Go</a>
+</div></nav>
+
+<main class="wrap">
+  <h1>Code signing policy</h1>
+  <p>SuperFast Go is a free, open-source app by <b>FlyHigh Education Foundation</b>, released into the public domain under <a href="https://github.com/Kannampuzha/superfast-go/blob/main/LICENSE">The Unlicense</a>.</p>
+
+  <div class="box">
+    <p>Free code signing provided by <a href="https://about.signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a></p>
+  </div>
+
+  <h2>What is signed</h2>
+  <p>Only <code>SuperFastGo.exe</code> attached to the project's <a href="https://github.com/Kannampuzha/superfast-go/releases">GitHub releases</a> is signed. Every signed file is built from the public source code in <a href="https://github.com/Kannampuzha/superfast-go">github.com/Kannampuzha/superfast-go</a> by <a href="https://github.com/Kannampuzha/superfast-go/actions">GitHub Actions</a> on GitHub-hosted runners, using the workflow in <code>.github/workflows/release.yml</code>. Files built anywhere else, including the developers' own computers, are never signed.</p>
+  <p>The project maintainers write and maintain all of its source code and build scripts. The app has no third-party binaries; it uses only libraries that are part of Windows.</p>
+
+  <h2>Team roles</h2>
+  <table>
+    <tr><th>Role</th><th>Members</th></tr>
+    <tr><td>Committers and reviewers</td><td><a href="https://github.com/Kannampuzha">Kannampuzha</a> (maintainer, FlyHigh Education Foundation)</td></tr>
+    <tr><td>Approvers</td><td><a href="https://github.com/Kannampuzha">Kannampuzha</a></td></tr>
+  </table>
+  <p style="margin-top:12px">Committers may change the source code directly. A team member reviews every change proposed by someone else (for example a pull request) before it is merged. An approver manually approves every signing request before a release is signed. All team members use multi-factor authentication for GitHub and SignPath.</p>
+
+  <h2 id="privacy">Privacy policy</h2>
+  <p><b>This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.</b></p>
+  <p>SuperFast Go has no accounts, no analytics, no telemetry and no tracking, and sends no personal data anywhere. It connects to the internet only when the user chooses one of these actions:</p>
+  <ul>
+    <li><b>Ad &amp; tracker blocking</b> (optional, switched on in the app): downloads the public blocklist <a href="https://github.com/StevenBlack/hosts">StevenBlack/hosts</a> once from <code>raw.githubusercontent.com</code>. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</li>
+    <li><b>Install Brave</b> (button): runs Windows Package Manager (<code>winget</code>), which downloads Brave from Microsoft's package source and Brave's servers. <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>, <a href="https://brave.com/privacy/browser/">Brave Browser Privacy Policy</a>.</li>
+    <li><b>Download from brave.com / Open Brave</b> (buttons): opens your web browser or Brave.</li>
+  </ul>
+  <p>The connection check uses Windows' own network status. It doesn't contact any server of ours, and we don't run any servers.</p>
+
+  <h2>Changes made to your computer</h2>
+  <p>SuperFast Go changes Windows settings only after the user confirms. It first shows the full list of changes, then Windows asks for Administrator permission. The same list is shown when the scripts are run by hand. The changes are:</p>
+  <ul>
+    <li>Wi-Fi, hotspot and USB connections are marked as metered.</li>
+    <li>Windows Update peer-to-peer sharing and Microsoft Store auto-updates are turned off.</li>
+    <li>Telemetry, Widgets/News, Spotlight, Copilot, web results in Start and error-report uploads are turned off.</li>
+    <li>Apps are blocked from using the internet in the background.</li>
+    <li>OneDrive and other sync/updater apps stop starting by themselves (disabled like in Task Manager, not removed).</li>
+    <li>Installed browsers get low-data policies and shortcut flags.</li>
+    <li>Optional: an ad/tracker block list is added to the hosts file. Optional: browser and Office updaters are paused.</li>
+    <li>Optional (on by default): a scheduled task <code>\SuperFastGo\Reapply</code> re-applies the settings at start-up and on new networks, and a sign-in check-up entry is added.</li>
+  </ul>
+  <p>Every original value is backed up before it is changed.</p>
+
+  <h2>Uninstalling</h2>
+  <ol style="padding-left:22px">
+    <li>Open SuperFast Go → <b>Dashboard</b> → <b>Undo everything</b>. This restores every backed-up setting and removes the scheduled task, the sign-in entry, the hosts-file block, the Firefox tweaks and the <code>C:\ProgramData\SuperFastGo</code> folder.</li>
+    <li>Delete <code>SuperFastGo.exe</code>. The app is a single file and is not installed anywhere else.</li>
+  </ol>
+  <p>Without the app, run <code>Undo SuperFast Go.bat</code> from the scripts download instead.</p>
+
+  <h2>Reporting a problem</h2>
+  <p>Please report suspicious releases, security problems or bugs in the <a href="https://github.com/Kannampuzha/superfast-go/issues">issue tracker</a>.</p>
+</main>
+<footer class="wrap">SuperFast Go — a FlyHigh Education Foundation project · <a href="./">Home</a> · <a href="https://github.com/Kannampuzha/superfast-go">Source code</a></footer>
+</body>
+</html>

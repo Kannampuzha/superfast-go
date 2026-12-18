@@ -466,6 +466,29 @@ static std::wstring UserSid() {
 }
 static bool StartRun(int kind) {
     if (g_run.proc) return false;
+    // Always say exactly what will change before touching the system, and ask first.
+    if (kind == RUN_ENABLE) {
+        std::wstring m =
+            L"SuperFast Go will now change these Windows settings to save mobile data:\n\n"
+            L"  \u2022  Mark Wi-Fi, hotspot and USB connections as metered\n"
+            L"  \u2022  Turn off Windows Update sharing (peer-to-peer upload)\n"
+            L"  \u2022  Turn off Microsoft Store automatic app updates\n"
+            L"  \u2022  Turn off telemetry, Widgets/News, Spotlight, Copilot and web results in Start\n"
+            L"  \u2022  Block apps from using the internet in the background\n"
+            L"  \u2022  Stop OneDrive and other sync/updater apps from starting by themselves\n"
+            L"  \u2022  Put installed browsers into low-data mode (browser policies + shortcut flags)\n";
+        if (g_optHosts)     m += L"  \u2022  Block ads and trackers in the Windows hosts file (downloads a 3 MB list from GitHub)\n";
+        if (g_optPersist)   m += L"  \u2022  Install a hidden task that re-applies these settings at start-up and on new networks\n";
+        if (g_optUpdaters)  m += L"  \u2022  Pause Chrome/Edge/Brave and Office background updaters\n";
+        m += L"\nEvery original setting is backed up first. You can undo everything at any time from the Dashboard "
+             L"(\"Undo everything\").\n\nWindows will ask for Administrator permission next. Continue?";
+        if (MessageBoxW(g_hwnd, m.c_str(), L"SuperFast Go \u2014 changes to your PC", MB_YESNO | MB_ICONINFORMATION | MB_DEFBUTTON1) != IDYES) return false;
+    } else if (kind == RUN_BRAVE) {
+        if (MessageBoxW(g_hwnd, L"SuperFast Go will add Brave browser policies that turn off page preloading, autoplay, search suggestions, "
+                                L"Rewards, Wallet, VPN, Leo AI, Brave News and usage pings, and will add low-data flags to Brave shortcuts.\n\n"
+                                L"You can undo this from the Dashboard (\"Undo everything\").\n\nContinue?",
+                        L"SuperFast Go \u2014 changes to Brave", MB_YESNO | MB_ICONINFORMATION) != IDYES) return false;
+    }
     int res = kind == RUN_ENABLE ? IDR_ENABLE : kind == RUN_UNDO ? IDR_UNDO : IDR_BRAVE;
     const wchar_t* name = kind == RUN_ENABLE ? L"Enable-LowDataMode.ps1" : kind == RUN_UNDO ? L"Undo-LowDataMode.ps1" : L"Lock-Brave.ps1";
     std::wstring dir = TempDir(), script = dir + L"\\" + name, log = dir + L"\\run.log";

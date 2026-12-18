@@ -79,6 +79,28 @@ if (-not $isAdmin) {
     exit 1
 }
 
+# ---------- 1b. Warn and ask before changing anything (when run by hand) ----------
+# The SuperFast Go app shows its own confirmation and redirects output, so this only appears
+# when the script is started directly (for example with "Enable SuperFast Go.bat").
+if (-not $Silent -and [Environment]::UserInteractive -and -not [Console]::IsOutputRedirected) {
+    Write-Host ''
+    Write-Host 'SuperFast Go will change these Windows settings to save mobile data:' -ForegroundColor Cyan
+    Write-Host '  - Mark Wi-Fi, hotspot and USB connections as metered'
+    Write-Host '  - Turn off Windows Update sharing (peer-to-peer upload)'
+    Write-Host '  - Turn off Microsoft Store automatic app updates'
+    Write-Host '  - Turn off telemetry, Widgets/News, Spotlight, Copilot and web results in Start'
+    Write-Host '  - Block apps from using the internet in the background'
+    Write-Host '  - Stop OneDrive and other sync/updater apps from starting by themselves'
+    Write-Host '  - Put installed browsers into low-data mode'
+    if (-not $NoHostsBlock)        { Write-Host '  - Block ads and trackers in the hosts file (downloads a 3 MB list from GitHub)' }
+    if (-not $NoPersist)           { Write-Host '  - Install a hidden task that re-applies these settings at start-up and on new networks' }
+    if ($PauseBrowserUpdaters)     { Write-Host '  - Pause Chrome/Edge/Brave and Office background updaters' }
+    Write-Host ''
+    Write-Host 'Every original setting is backed up first. Undo-LowDataMode.ps1 restores everything.' -ForegroundColor Yellow
+    $answer = Read-Host 'Continue? Type Y and press Enter'
+    if ($answer -notmatch '^\s*[Yy]') { Write-Host 'Nothing was changed.'; exit 0 }
+}
+
 # ---------- 2. Paths, target user, backup ----------
 $DataDir = Join-Path ([Environment]::GetFolderPath('CommonApplicationData')) 'SuperFastGo'
 if (-not (Test-Path $DataDir)) { New-Item -ItemType Directory -Path $DataDir -Force | Out-Null }
