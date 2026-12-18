@@ -3,7 +3,7 @@
 **Fast internet on your computer — from your phone.**
 A free app by **FlyHigh Education Foundation** for students and families in remote areas who have no Wi-Fi router or fibre, only a phone with 4G.
 
-**👉 Website & download: https://__OWNER__.github.io/__NAME__/**
+**👉 Website & download: https://kannampuzha.github.io/superfast-go/**
 
 ![SuperFast Go](docs/screens/welcome.jpg)
 
